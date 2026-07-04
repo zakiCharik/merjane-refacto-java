@@ -57,6 +57,27 @@ public class MyControllerIntegrationTests {
                 assertEquals(resultOrder.getId(), order.getId());
         }
 
+        @Test
+        public void processOrderShouldReturnNotFoundWhenOrderDoesNotExist() throws Exception {
+                mockMvc.perform(post("/orders/{orderId}/processOrder", Long.MAX_VALUE)
+                                .contentType("application/json"))
+                                .andExpect(status().isNotFound());
+        }
+
+        @Test
+        public void processOrderShouldRejectNonPositiveOrderId() throws Exception {
+                mockMvc.perform(post("/orders/{orderId}/processOrder", 0L)
+                                .contentType("application/json"))
+                                .andExpect(status().isBadRequest());
+        }
+
+        @Test
+        public void processOrderShouldRejectNonNumericOrderId() throws Exception {
+                mockMvc.perform(post("/orders/{orderId}/processOrder", "not-a-number")
+                                .contentType("application/json"))
+                                .andExpect(status().isBadRequest());
+        }
+
         private static Order createOrder(Set<Product> products) {
                 Order order = new Order();
                 order.setItems(products);

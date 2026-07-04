@@ -38,4 +38,23 @@ public class Product {
 
     @Column(name = "season_end_date")
     private LocalDate seasonEndDate;
+
+
+
+    //version Controll by JPA For double Update
+    @Version
+    @Column(name = "version")
+    private Long version;
+
+    public Product(Long id, Integer leadTime, Integer available, String type, String name, LocalDate expiryDate,
+            LocalDate seasonStartDate, LocalDate seasonEndDate) {
+        this.id = id;
+        this.leadTime = leadTime;
+        this.available = available;
+        this.type = type;
+        this.name = name;
+        this.expiryDate = expiryDate;
+        this.seasonStartDate = seasonStartDate;
+        this.seasonEndDate = seasonEndDate;
+    }
 }
